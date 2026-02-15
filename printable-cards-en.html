@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FHIR Interoperability Card Game - Printable</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 0.5cm;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            line-height: 1.2;
+            color: #333;
+            background: white;
+        }
+        
+        .card {
+            width: 6.3cm;
+            height: 8.8cm;
+            border: 2px solid #333;
+            border-radius: 8px;
+            margin: 0.2cm;
+            padding: 0.3cm;
+            display: inline-block;
+            vertical-align: top;
+            page-break-inside: avoid;
+            background: white;
+            position: relative;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -0.1cm;
+            left: -0.1cm;
+            right: -0.1cm;
+            bottom: -0.1cm;
+            border: 1px solid #999;
+            border-radius: 8px;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .project-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .component-card {
+            color: white;
+        }
+        
+        /* Clinical Data Stores - Blue gradient */
+        .clinical-data-stores {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        /* Infrastructure - Green gradient */
+        .infrastructure {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%);
+        }
+        
+        /* Registries - Orange gradient */
+        .registries {
+            background: linear-gradient(135deg, #ff9a56 0%, #ffad56 100%);
+        }
+        
+        /* Integration - Purple gradient */
+        .integration {
+            background: linear-gradient(135deg, #a8caba 0%, #5d4e75 100%);
+        }
+        
+        /* Secondary Use - Teal gradient */
+        .secondary-use {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        /* Validation - Red gradient */
+        .validation {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+        }
+        
+        /* AI - Magenta gradient */
+        .artificial-intelligence {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        /* Notification - Dark amber/gold for contrast with white text */
+        .notification {
+            background: linear-gradient(135deg, #c17a0a 0%, #8b5a00 100%);
+        }
+        
+        .precondition-card {
+            color: white;
+        }
+        /* Organizational preconditions - medium blue */
+        .precondition-organizational {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+        }
+        /* Concepts (semantic) - lighter/cyan blue */
+        .precondition-concepts {
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+        }
+        /* Entity identification - deep navy blue */
+        .precondition-identification {
+            background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+        }
+        
+        .card-header {
+            text-align: center;
+            margin-bottom: 0.3cm;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            padding-bottom: 0.2cm;
+        }
+        
+        .card-title {
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 0.1cm;
+        }
+        
+        .card-subtitle {
+            font-size: 9px;
+            opacity: 0.9;
+        }
+        
+        .card-content {
+            flex-grow: 1;
+        }
+        
+        .cost-section {
+            background: rgba(255,255,255,0.2);
+            padding: 0.2cm;
+            border-radius: 4px;
+            margin-bottom: 0.3cm;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .function {
+            margin-bottom: 0.2cm;
+            font-size: 9px;
+        }
+        
+        .use-case {
+            margin-bottom: 0.2cm;
+            font-size: 9px;
+            font-style: italic;
+        }
+        
+        .standards {
+            margin-bottom: 0.2cm;
+            font-size: 8px;
+        }
+        
+        .note {
+            font-size: 8px;
+            font-style: italic;
+            opacity: 0.9;
+        }
+        
+        .required-components, .optional-components {
+            margin-bottom: 0.2cm;
+            font-size: 8px;
+        }
+        
+        .victory-points {
+            position: absolute;
+            top: 0.2cm;
+            right: 0.2cm;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            width: 1cm;
+            height: 1cm;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 11px;
+        }
+        
+        .category-badge {
+            position: absolute;
+            bottom: 0.2cm;
+            right: 0.2cm;
+            background: rgba(255,255,255,0.3);
+            padding: 0.1cm 0.2cm;
+            border-radius: 3px;
+            font-size: 7px;
+            font-weight: bold;
+        }
+        
+        .part-number {
+            position: absolute;
+            bottom: 0.15cm;
+            left: 0.2cm;
+            font-size: 6px;
+            opacity: 0.75;
+            z-index: 10;
+            font-family: Arial, sans-serif;
+        }
+        
+        .page-break {
+            page-break-before: always;
+        }
+        
+        .section-header {
+            width: 100%;
+            text-align: center;
+            font-size: 16px;
+            font-weight: bold;
+            margin: 0.5cm 0;
+            padding: 0.3cm;
+            background: #333;
+            color: white;
+            border-radius: 5px;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        
+        /* Print: ensure backgrounds and colors are used in PDF */
+        @media print {
+            body {
+                background: white;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .card,
+            .component-card,
+            .clinical-data-stores,
+            .infrastructure,
+            .registries,
+            .integration,
+            .secondary-use,
+            .validation,
+            .artificial-intelligence,
+            .notification,
+            .precondition-card,
+            .precondition-organizational,
+            .precondition-concepts,
+            .precondition-identification {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="section-header">CLINICAL DATA STORES</div>
+    
+    <!-- IMAGE REPOSITORY -->
+    <div class="card component-card clinical-data-stores">
+        <div class="cost-section">Cost: 3 points</div>
+        <div class="card-header">
+            <div class="card-title">IMAGE REPOSITORY</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Stores medical images (DICOM) with FHIR metadata integration
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Instant access to patient's complete image history
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> DICOM Web, FHIR ImagingStudy
+            </div>
+            <div class="note">
+                Images are large (MB/TB) and require specialized storage
+            </div>
+        </div>
+        <div class="category-badge">STORE</div>
+    </div>
+
+    <!-- DOCUMENT STORE -->
+    <div class="card component-card clinical-data-stores">
+        <div class="cost-section">Cost: 2 points</div>
+        <div class="card-header">
+            <div class="card-title">DOCUMENT STORE</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Storage, search and access to clinical documents
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Document registries with metadata storage
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> CDA R2, PDFs, FHIR Documents
+            </div>
+            <div class="note">
+                Registries store metadata with pointers to actual documents
+            </div>
+        </div>
+        <div class="category-badge">STORE</div>
+    </div>
+
+    <!-- GRANULAR DATA STORE -->
+    <div class="card component-card clinical-data-stores">
+        <div class="cost-section">Cost: 4 points</div>
+        <div class="card-header">
+            <div class="card-title">GRANULAR DATA STORE</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Native FHIR repository for clinical data elements
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Centralized patient-centric clinical view
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> Native FHIR Resources
+            </div>
+            <div class="note">
+                Stores each piece of information separately (vs. documents)
+            </div>
+        </div>
+        <div class="category-badge">STORE</div>
+    </div>
+
+    <div class="page-break"></div>
+    <div class="section-header">INFRASTRUCTURE</div>
+    
+    <!-- AUTHENTICATION -->
+    <div class="card component-card infrastructure">
+        <div class="cost-section">Cost: 3 points</div>
+        <div class="card-header">
+            <div class="card-title">AUTHENTICATION</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> User identity verification via OAuth 2.0/OpenID
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Secure system access with tokens
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> OAuth 2.0, OpenID Connect
+            </div>
+            <div class="note">
+                Foundation for building trust at scale
+            </div>
+        </div>
+        <div class="category-badge">INFRA</div>
+    </div>
+
+    <!-- AUTHORIZATION -->
+    <div class="card component-card infrastructure">
+        <div class="cost-section">Cost: 3 points</div>
+        <div class="card-header">
+            <div class="card-title">AUTHORIZATION</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Access control via SMART-on-FHIR scopes
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Granular permissions by resource type
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> SMART-on-FHIR v2.2
+            </div>
+            <div class="note">
+                Defines what users can read/write
+            </div>
+        </div>
+        <div class="category-badge">INFRA</div>
+    </div>
+
+    <!-- AUDIT LOG -->
+    <div class="card component-card infrastructure">
+        <div class="cost-section">Cost: 2 points</div>
+        <div class="card-header">
+            <div class="card-title">AUDIT LOG</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Complete tracking of system activities
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Compliance and security monitoring
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> FHIR AuditEvent, IHE Audit Patterns
+            </div>
+            <div class="note">
+                Required for regulatory compliance
+            </div>
+        </div>
+        <div class="category-badge">INFRA</div>
+    </div>
+
+    <!-- API GATEWAY -->
+    <div class="card component-card infrastructure">
+        <div class="cost-section">Cost: 3 points</div>
+        <div class="card-header">
+            <div class="card-title">API GATEWAY</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Central API management and security
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Request routing, rate limiting, monitoring
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> RESTful APIs, OpenAPI
+            </div>
+            <div class="note">
+                Modern, lightweight replacement for ESB
+            </div>
+        </div>
+        <div class="category-badge">INFRA</div>
+    </div>
+
+    <!-- CONSENT -->
+    <div class="card component-card infrastructure">
+        <div class="cost-section">Cost: 4 points</div>
+        <div class="card-header">
+            <div class="card-title">CONSENT</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Patient consent management; central component in a scalable consent architecture
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Answer “can payer/provider X access healthcare data Y about patient Z?”—define which roles access which data for which use; granularity and opt-in/opt-out set at project level per local laws
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> FHIR Consent, IHE PCF, HL7 Consent Management IG
+            </div>
+            <div class="note">
+                Covers how to define, store, and enforce consent
+            </div>
+        </div>
+        <div class="category-badge">INFRA</div>
+    </div>
+
+    <!-- DIGITAL SIGNATURE -->
+    <div class="card component-card infrastructure">
+        <div class="cost-section">Cost: 3 points</div>
+        <div class="card-header">
+            <div class="card-title">DIGITAL SIGNATURE</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> PKI infrastructure: certificate generation, retrieval and revocation, timestamping, signature validation
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Ensures authenticity, integrity and non-repudiation; store signatures via FHIR Provenance or detached signature documents
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> FHIR Provenance, HL7 Digital Signatures (DaVinci ECDX)
+            </div>
+            <div class="note">
+                Example: NHS Digital Signature Service
+            </div>
+        </div>
+        <div class="category-badge">INFRA</div>
+    </div>
+
+    <div class="page-break"></div>
+    <div class="section-header">REGISTRIES</div>
+    
+    <!-- PATIENT IDENTITY -->
+    <div class="card component-card registries">
+        <div class="cost-section">Cost: 4 points</div>
+        <div class="card-header">
+            <div class="card-title">PATIENT IDENTITY</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Master Patient Index with unique identifiers
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Single source of truth for patient identification
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> FHIR Patient, IHE PIX/PDQ
+            </div>
+            <div class="note">
+                Prevents duplicate records, enables care continuity
+            </div>
+        </div>
+        <div class="category-badge">REGISTRY</div>
+    </div>
+
+    <!-- PRACTITIONER IDENTITY -->
+    <div class="card component-card registries">
+        <div class="cost-section">Cost: 2 points</div>
+        <div class="card-header">
+            <div class="card-title">PRACTITIONER IDENTITY</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Identification and roles of healthcare providers
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Provider authentication across organizations
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> FHIR Practitioner, PractitionerRole
+            </div>
+            <div class="note">
+                Same person can have different roles per organization
+            </div>
+        </div>
+        <div class="category-badge">REGISTRY</div>
+    </div>
+
+    <!-- ORGANIZATION IDENTITY -->
+    <div class="card component-card registries">
+        <div class="cost-section">Cost: 2 points</div>
+        <div class="card-header">
+            <div class="card-title">ORGANIZATION IDENTITY</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Identification of healthcare organizations
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Identification of hospitals, clinics and health systems
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> FHIR Organization
+            </div>
+            <div class="note">
+                Essential for multi-organizational data exchange
+            </div>
+        </div>
+        <div class="category-badge">REGISTRY</div>
+    </div>
+
+    <!-- DEVICE IDENTITY -->
+    <div class="card component-card registries">
+        <div class="cost-section">Cost: 2 points</div>
+        <div class="card-header">
+            <div class="card-title">DEVICE IDENTITY</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Identification and tracking of medical devices
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Equipment management and data traceability
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> FHIR Device, UDI
+            </div>
+            <div class="note">
+                Includes imaging, lab analyzers, implants, wearables
+            </div>
+        </div>
+        <div class="category-badge">REGISTRY</div>
+    </div>
+
+    <div class="page-break"></div>
+    <div class="section-header">INTEGRATION</div>
+    
+    <!-- MESSAGE QUEUE -->
+    <div class="card component-card integration">
+        <div class="cost-section">Cost: 3 points</div>
+        <div class="card-header">
+            <div class="card-title">MESSAGE QUEUE</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Asynchronous message handling between systems
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Event-driven architecture implementation
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> FHIR Messaging, HL7 v2
+            </div>
+            <div class="note">
+                Enables distributed processing and reliability
+            </div>
+        </div>
+        <div class="category-badge">INTEGRATION</div>
+    </div>
+
+    <!-- FHIR GATEWAY -->
+    <div class="card component-card integration">
+        <div class="cost-section">Cost: 3 points</div>
+        <div class="card-header">
+            <div class="card-title">FHIR GATEWAY</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> FHIR integration and data transformation
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Protocol translation and data mediation
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> FHIR R4/R5
+            </div>
+            <div class="note">
+                Connects FHIR and non-FHIR systems
+            </div>
+        </div>
+        <div class="category-badge">INTEGRATION</div>
+    </div>
+
+    <!-- FHIR TERMINOLOGY SERVER -->
+    <div class="card component-card integration">
+        <div class="cost-section">Cost: 3 points</div>
+        <div class="card-header">
+            <div class="card-title">FHIR TERMINOLOGY SERVER</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Medical terminology services
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Code validation, value set expansion
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> FHIR Terminology Services
+            </div>
+            <div class="note">
+                Central terminology management
+            </div>
+        </div>
+        <div class="category-badge">INTEGRATION</div>
+    </div>
+
+    <!-- FHIR MAPPING SERVICE -->
+    <div class="card component-card integration">
+        <div class="cost-section">Cost: 3 points</div>
+        <div class="card-header">
+            <div class="card-title">FHIR MAPPING SERVICE</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Data transformation between formats
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Convert HL7 v2, CDA, custom formats to FHIR
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> FHIR Mapping Language
+            </div>
+            <div class="note">
+                Includes terminology mapping
+            </div>
+        </div>
+        <div class="category-badge">INTEGRATION</div>
+    </div>
+
+    <!-- FHIR BULK DATA ACCESS -->
+    <div class="card component-card integration">
+        <div class="cost-section">Cost: 2 points</div>
+        <div class="card-header">
+            <div class="card-title">FHIR BULK DATA ACCESS</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Efficient large dataset transfers
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Population health, research data exports
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> FHIR Bulk Data
+            </div>
+            <div class="note">
+                Optimized for high-volume data exchange
+            </div>
+        </div>
+        <div class="category-badge">INTEGRATION</div>
+    </div>
+
+    <!-- FHIR SUBSCRIPTION SERVICE -->
+    <div class="card component-card integration">
+        <div class="cost-section">Cost: 2 points</div>
+        <div class="card-header">
+            <div class="card-title">FHIR SUBSCRIPTION SERVICE</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Real-time change notifications
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Automatic alerts on data updates
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> FHIR Subscriptions
+            </div>
+            <div class="note">
+                Real-time event-driven integration
+            </div>
+        </div>
+        <div class="category-badge">INTEGRATION</div>
+    </div>
+
+    <!-- FHIR OPERATIONS -->
+    <div class="card component-card integration">
+        <div class="cost-section">Cost: 2 points</div>
+        <div class="card-header">
+            <div class="card-title">FHIR OPERATIONS</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Custom FHIR operations and processing
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Complex business logic implementation
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> FHIR Operations Framework
+            </div>
+            <div class="note">
+                Extends basic FHIR CRUD operations
+            </div>
+        </div>
+        <div class="category-badge">INTEGRATION</div>
+    </div>
+
+    <!-- ARTIFACT TRANSFORMATION ENGINE -->
+    <div class="card component-card integration">
+        <div class="cost-section">Cost: 3 points</div>
+        <div class="card-header">
+            <div class="card-title">ARTIFACT TRANSFORMATION ENGINE</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Transform data from one syntax to another (e.g. HL7 V2.x, CDA R2, JSON/XML, openEHR, CSV/XLS → FHIR ingestion, or reverse)
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Often includes terminology mapping and completing elements with fixed or external values; target is usually FHIR
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> HL7 suggested mappings (V2, CDA/CCDA); vendor mapping languages (Azure, Google, Aidbox, Smile CDR, Vonk)
+            </div>
+            <div class="note">
+                Examples: Mirth, Intersystems, Infor; cloud FHIR mapping engines
+            </div>
+        </div>
+        <div class="category-badge">INTEGRATION</div>
+    </div>
+
+    <!-- CDS HOOKS SERVICE -->
+    <div class="card component-card integration">
+        <div class="cost-section">Cost: 2 points</div>
+        <div class="card-header">
+            <div class="card-title">CDS HOOKS SERVICE</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Clinical decision support via a standard API; uses context and patient data to suggest next steps in care
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Describe, register, discover, secure, invoke and return results; FHIR for clinical info, cards for service output
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> CDS Hooks (e.g. 2.0)
+            </div>
+            <div class="note">
+                Standard API for CDS services; output as “cards” to the EHR
+            </div>
+        </div>
+        <div class="category-badge">INTEGRATION</div>
+    </div>
+
+    <!-- CQL ENGINE -->
+    <div class="card component-card integration">
+        <div class="cost-section">Cost: 3 points</div>
+        <div class="card-header">
+            <div class="card-title">CQL ENGINE</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Interpret and execute CQL expressions for quality measures and gap-in-care detection
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Needs access to required FHIR resources via a FHIR store
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> CQL; FHIR for data access
+            </div>
+            <div class="note">
+                Examples: HAPI CQL engine, Firely CQL SDK, Google experimental CQL
+            </div>
+        </div>
+        <div class="category-badge">INTEGRATION</div>
+    </div>
+
+    <!-- FHIR BULK IMPORT -->
+    <div class="card component-card integration">
+        <div class="cost-section">Cost: 2 points</div>
+        <div class="card-header">
+            <div class="card-title">FHIR BULK IMPORT</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Ingest large numbers of records into an existing FHIR store
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Registry initial load, migrations; invocation not yet standardized—each vendor defines mechanism and parameters
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> FHIR; bulk-import patterns under discussion
+            </div>
+            <div class="note">
+                Performance-critical; some integrity checks may be relaxed during import. E.g. Google Healthcare API FHIR import
+            </div>
+        </div>
+        <div class="category-badge">INTEGRATION</div>
+    </div>
+
+    <!-- FHIR RESTFUL API -->
+    <div class="card component-card integration">
+        <div class="cost-section">Cost: 4 points</div>
+        <div class="card-header">
+            <div class="card-title">FHIR RESTFUL API</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Service that exposes health data via GET/PUT/POST/DELETE
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> In front of a native FHIR server (e.g. GDS) or as FHIR Façade over non-FHIR storage; /metadata returns CapabilityStatement
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> FHIR R4/R5 REST
+            </div>
+            <div class="note">
+                Core component: the API that clients call to read and write resources
+            </div>
+        </div>
+        <div class="category-badge">INTEGRATION</div>
+    </div>
+
+    <!-- IPS GENERATOR -->
+    <div class="card component-card integration">
+        <div class="cost-section">Cost: 3 points</div>
+        <div class="card-header">
+            <div class="card-title">IPS GENERATOR</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Build an International Patient Summary document from patient data
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Data from FHIR server or façade; IPS URL can be embedded in a Smart Health Links QR code
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> IPS; FHIR $summary operation
+            </div>
+            <div class="note">
+                E.g. HAPI $summary on Patient returns IPS with mandatory sections; HL7 reference server
+            </div>
+        </div>
+        <div class="category-badge">INTEGRATION</div>
+    </div>
+
+    <!-- SMART-ON-FHIR APPS -->
+    <div class="card component-card integration">
+        <div class="cost-section">Cost: 3 points</div>
+        <div class="card-header">
+            <div class="card-title">SMART-ON-FHIR APPS</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Integrate apps or web sites with an existing EHR via launch and FHIR data access
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Authorization via scopes: which resources can be read/written and for which context (e.g. single patient vs. clinician’s panel)
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> SMART-on-FHIR; FHIR
+            </div>
+            <div class="note">
+                EHR must support the spec; project can host a gallery of SoF apps
+            </div>
+        </div>
+        <div class="category-badge">INTEGRATION</div>
+    </div>
+
+    <div class="page-break"></div>
+    <div class="section-header">SECONDARY USE</div>
+    
+    <!-- DE-IDENTIFICATION -->
+    <div class="card component-card secondary-use">
+        <div class="cost-section">Cost: 3 points</div>
+        <div class="card-header">
+            <div class="card-title">DE-IDENTIFICATION</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Remove personal identifiers from health data
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Research data preparation, privacy protection
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> HIPAA Safe Harbor, Expert Determination
+            </div>
+            <div class="note">
+                Regulations vary by country and project
+            </div>
+        </div>
+        <div class="category-badge">SECONDARY USE</div>
+    </div>
+
+    <!-- ANALYTICS ENGINE -->
+    <div class="card component-card secondary-use">
+        <div class="cost-section">Cost: 3 points</div>
+        <div class="card-header">
+            <div class="card-title">ANALYTICS ENGINE</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Clinical data processing and analysis
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Population health insights, quality metrics
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> Various analytics frameworks
+            </div>
+            <div class="note">
+                Transforms data into actionable insights
+            </div>
+        </div>
+        <div class="category-badge">SECONDARY USE</div>
+    </div>
+
+    <!-- REPORTING ENGINE -->
+    <div class="card component-card secondary-use">
+        <div class="cost-section">Cost: 2 points</div>
+        <div class="card-header">
+            <div class="card-title">REPORTING ENGINE</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Clinical report and dashboard generation
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Quality measures, compliance reporting
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> FHIR Measure, CQL
+            </div>
+            <div class="note">
+                Automated report generation from clinical data
+            </div>
+        </div>
+        <div class="category-badge">SECONDARY USE</div>
+    </div>
+
+    <!-- DATA WAREHOUSE -->
+    <div class="card component-card secondary-use">
+        <div class="cost-section">Cost: 3 points</div>
+        <div class="card-header">
+            <div class="card-title">DATA WAREHOUSE</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Historical data storage for analysis
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Longitudinal analysis, trend identification
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> OMOP, FHIR
+            </div>
+            <div class="note">
+                Optimized for analytical queries
+            </div>
+        </div>
+        <div class="category-badge">SECONDARY USE</div>
+    </div>
+
+    <!-- FHIR BULK EXPORT -->
+    <div class="card component-card secondary-use">
+        <div class="cost-section">Cost: 3 points</div>
+        <div class="card-header">
+            <div class="card-title">FHIR BULK EXPORT</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Accept a $export operation and process it: parameters define resources, inclusion criteria, patient group, date last changed, file storage target, etc.
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Returns a status endpoint for monitoring; gathers data and produces one or more files (typically one per resource type) for download
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> FHIR Bulk Data $export
+            </div>
+            <div class="note">
+                Required by US regulations; most FHIR-native servers support it—verify performance meets expectations
+            </div>
+        </div>
+        <div class="category-badge">SECONDARY USE</div>
+    </div>
+
+    <!-- FHIR-TO-OMOP -->
+    <div class="card component-card secondary-use">
+        <div class="cost-section">Cost: 3 points</div>
+        <div class="card-header">
+            <div class="card-title">FHIR-TO-OMOP</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Transform FHIR resources into the OMOP (CDM) SQL format for population-level analysis and measures
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> OMOP combines a SQL schema with a robust terminology system; used globally for data analysis; not for single-patient use
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> OMOP CDM; no official FHIR↔OMOP mapping yet; active community projects (e.g. OMOP-to-FHIR)
+            </div>
+            <div class="note">
+                Example: OHDSI FhirToCdm
+            </div>
+        </div>
+        <div class="category-badge">SECONDARY USE</div>
+    </div>
+
+    <!-- SQL-ON-FHIR -->
+    <div class="card component-card secondary-use">
+        <div class="cost-section">Cost: 3 points</div>
+        <div class="card-header">
+            <div class="card-title">SQL-ON-FHIR</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Standardized SQL data layer over any FHIR store; standard views simplify nesting, choice types, extensions
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Query FHIR data with plain SQL for analytics and reporting
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> SQL-on-FHIR (not yet an official HL7 IG); not supported by all vendors
+            </div>
+            <div class="note">
+                Examples: FHIR Aidbox, Google Healthcare, Pathling (CSIRO)
+            </div>
+        </div>
+        <div class="category-badge">SECONDARY USE</div>
+    </div>
+
+    <!-- FHIR-TO-PARQUET -->
+    <div class="card component-card secondary-use">
+        <div class="cost-section">Cost: 2 points</div>
+        <div class="card-header">
+            <div class="card-title">FHIR-TO-PARQUET</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Convert FHIR resources into Parquet format for analytics and ML ingestion
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Typically one file per resource type; no standard specification for the conversion
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> Parquet; FHIR; conversion approach is implementation-specific
+            </div>
+            <div class="note">
+                Examples: Google FHIR Data Pipes ETL; Microsoft Synapse pipeline from FHIR store to Azure Data Lake
+            </div>
+        </div>
+        <div class="category-badge">SECONDARY USE</div>
+    </div>
+
+    <div class="page-break"></div>
+    <div class="section-header">VALIDATION</div>
+    
+    <!-- RESOURCE VALIDATION -->
+    <div class="card component-card validation">
+        <div class="cost-section">Cost: 2 points</div>
+        <div class="card-header">
+            <div class="card-title">RESOURCE VALIDATION</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> FHIR resource structure validation
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Schema, schematron, profile validation
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> FHIR Validation
+            </div>
+            <div class="note">
+                Three levels: schema, schematron, profile
+            </div>
+        </div>
+        <div class="category-badge">VALIDATION</div>
+    </div>
+
+    <!-- PROFILE VALIDATION -->
+    <div class="card component-card validation">
+        <div class="cost-section">Cost: 2 points</div>
+        <div class="card-header">
+            <div class="card-title">PROFILE VALIDATION</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> FHIR profile compliance validation
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Implementation guide compliance
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> FHIR StructureDefinition
+            </div>
+            <div class="note">
+                Ensures data meets specific requirements
+            </div>
+        </div>
+        <div class="category-badge">VALIDATION</div>
+    </div>
+
+    <!-- TERMINOLOGY VALIDATION -->
+    <div class="card component-card validation">
+        <div class="cost-section">Cost: 2 points</div>
+        <div class="card-header">
+            <div class="card-title">TERMINOLOGY VALIDATION</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Medical code and terminology validation
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Code system compliance, value set verification
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> FHIR Terminology Services
+            </div>
+            <div class="note">
+                Validates against medical vocabularies
+            </div>
+        </div>
+        <div class="category-badge">VALIDATION</div>
+    </div>
+
+    <!-- BUSINESS RULE VALIDATION -->
+    <div class="card component-card validation">
+        <div class="cost-section">Cost: 3 points</div>
+        <div class="card-header">
+            <div class="card-title">BUSINESS RULE VALIDATION</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Custom business logic validation
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Organization-specific rule application
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> CQL, BPMN, Custom Rules
+            </div>
+            <div class="note">
+                Implements local validation requirements
+            </div>
+        </div>
+        <div class="category-badge">VALIDATION</div>
+    </div>
+
+    <!-- DATA QUALITY VERIFICATION -->
+    <div class="card component-card validation">
+        <div class="cost-section">Cost: 2 points</div>
+        <div class="card-header">
+            <div class="card-title">DATA QUALITY VERIFICATION</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Data completeness and consistency validation
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Quality assurance, data integrity
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> Data Quality Frameworks
+            </div>
+            <div class="note">
+                Ensures data meets quality standards
+            </div>
+        </div>
+        <div class="category-badge">VALIDATION</div>
+    </div>
+
+    <!-- TERMINOLOGY ACCESS -->
+    <div class="card component-card validation">
+        <div class="cost-section">Cost: 3 points</div>
+        <div class="card-header">
+            <div class="card-title">TERMINOLOGY ACCESS</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Standardized access to terminology via the FHIR Terminology Services specification
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Validate codes against value sets, populate combo boxes, map codes between code systems; the endpoint can be the “door” to a federation or ecosystem (some servers are specialized or license-restricted)
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> FHIR Terminology Services
+            </div>
+            <div class="note">
+                Examples: HAPI, CSIRO Ontoserver, Regenstrief (LOINC), VSAC, SNOMED; open-source hades
+            </div>
+        </div>
+        <div class="category-badge">VALIDATION</div>
+    </div>
+
+    <!-- TERMINOLOGY AUTHORING AND DISTRIBUTION -->
+    <div class="card component-card validation">
+        <div class="cost-section">Cost: 3 points</div>
+        <div class="card-header">
+            <div class="card-title">TERMINOLOGY AUTHORING AND DISTRIBUTION</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Create and maintain ValueSets, Code Systems, and Concept Maps; support terminology import/export
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Distribute terminology between sites via hierarchy or syndication
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> FHIR CodeSystem, ValueSet, ConceptMap
+            </div>
+            <div class="note">
+                Example: CSIRO Ontomed (syndicated terminology server)
+            </div>
+        </div>
+        <div class="category-badge">VALIDATION</div>
+    </div>
+
+    <!-- QUESTIONNAIRE, MEDICATION AND MEASURE DEFINITIONS -->
+    <div class="card component-card validation">
+        <div class="cost-section">Cost: 3 points</div>
+        <div class="card-header">
+            <div class="card-title">QUESTIONNAIRE, MEDICATION AND MEASURE DEFINITIONS</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Authoring and access to Knowledge Representation (canonical) resources
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Semantically represent and exchange library, medication, activity, procedure, guideline, questionnaire and measure definitions
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> FHIR Library, MedicationKnowledge, ActivityDefinition, PlanDefinition, Questionnaire, Measure
+            </div>
+            <div class="note">
+                Example: NLM LHC Forms for questionnaire authoring
+            </div>
+        </div>
+        <div class="category-badge">VALIDATION</div>
+    </div>
+
+    <div class="page-break"></div>
+    <div class="section-header">ARTIFICIAL INTELLIGENCE</div>
+    
+    <!-- LANGUAGE TRANSLATION -->
+    <div class="card component-card artificial-intelligence">
+        <div class="cost-section">Cost: 3 points</div>
+        <div class="card-header">
+            <div class="card-title">LANGUAGE TRANSLATION</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Medical content translation between languages
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Cross-border care, multilingual patients
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> Various translation APIs
+            </div>
+            <div class="note">
+                Specialized in medical terminology
+            </div>
+        </div>
+        <div class="category-badge">AI</div>
+    </div>
+
+    <!-- CLINICAL DECISION SUPPORT -->
+    <div class="card component-card artificial-intelligence">
+        <div class="cost-section">Cost: 4 points</div>
+        <div class="card-header">
+            <div class="card-title">CLINICAL DECISION SUPPORT</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> AI-driven clinical recommendations
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Treatment suggestions, risk assessment
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> CDS Hooks, FHIR
+            </div>
+            <div class="note">
+                Enhances clinical decision-making
+            </div>
+        </div>
+        <div class="category-badge">AI</div>
+    </div>
+
+    <!-- NATURAL LANGUAGE PROCESSING -->
+    <div class="card component-card artificial-intelligence">
+        <div class="cost-section">Cost: 3 points</div>
+        <div class="card-header">
+            <div class="card-title">NATURAL LANGUAGE PROCESSING</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Extract structured data from medical text
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Clinical notes processing, documentation
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> FHIR Observation, Condition
+            </div>
+            <div class="note">
+                Converts unstructured text to structured data
+            </div>
+        </div>
+        <div class="category-badge">AI</div>
+    </div>
+
+    <!-- MACHINE LEARNING ENGINE -->
+    <div class="card component-card artificial-intelligence">
+        <div class="cost-section">Cost: 4 points</div>
+        <div class="card-header">
+            <div class="card-title">MACHINE LEARNING ENGINE</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> ML model training and execution
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Predictive modeling, pattern recognition
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> Various ML frameworks
+            </div>
+            <div class="note">
+                Requires large datasets for training
+            </div>
+        </div>
+        <div class="category-badge">AI</div>
+    </div>
+
+    <!-- PREDICTIVE ANALYTICS -->
+    <div class="card component-card artificial-intelligence">
+        <div class="cost-section">Cost: 3 points</div>
+        <div class="card-header">
+            <div class="card-title">PREDICTIVE ANALYTICS</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Health outcome and risk prediction
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Risk scoring, early intervention
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> FHIR RiskAssessment
+            </div>
+            <div class="note">
+                Supports preventive care strategies
+            </div>
+        </div>
+        <div class="category-badge">AI</div>
+    </div>
+
+    <!-- IMAGE RECOGNITION -->
+    <div class="card component-card artificial-intelligence">
+        <div class="cost-section">Cost: 3 points</div>
+        <div class="card-header">
+            <div class="card-title">IMAGE RECOGNITION</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Automated medical image analysis
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Radiology, pathology, dermatology screening
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> DICOM, FHIR ImagingStudy
+            </div>
+            <div class="note">
+                Requires specialized training datasets
+            </div>
+        </div>
+        <div class="category-badge">AI</div>
+    </div>
+
+    <!-- CHATBOT -->
+    <div class="card component-card artificial-intelligence">
+        <div class="cost-section">Cost: 2 points</div>
+        <div class="card-header">
+            <div class="card-title">CHATBOT</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Conversational AI for patient or staff interaction
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Symptom triage, appointment scheduling, FAQs, consent or education; can use FHIR for patient context
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> Conversational AI APIs; FHIR for context when integrated with EHR
+            </div>
+            <div class="note">
+                Often combined with NLP and CDS for safe, guided responses
+            </div>
+        </div>
+        <div class="category-badge">AI</div>
+    </div>
+
+    <!-- GENERATIVE AI -->
+    <div class="card component-card artificial-intelligence">
+        <div class="cost-section">Cost: 4 points</div>
+        <div class="card-header">
+            <div class="card-title">GENERATIVE AI</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> LLM-based generation: summarization, draft documentation, Q&amp;A from clinical context
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Note summarization, letter drafting, coding assistance; uses FHIR or other data as context with appropriate governance
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> Vendor LLM APIs; FHIR for structured context; safety and audit requirements
+            </div>
+            <div class="note">
+                Requires guardrails, human review, and compliance with local AI regulations
+            </div>
+        </div>
+        <div class="category-badge">AI</div>
+    </div>
+
+    <!-- A2A SERVICE -->
+    <div class="card component-card artificial-intelligence">
+        <div class="cost-section">Cost: 3 points</div>
+        <div class="card-header">
+            <div class="card-title">A2A SERVICE</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Application-to-Application structured exchange between systems
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Cross-organization or cross-border messaging, referrals, document exchange; often request–response or async with FHIR payloads
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> IHE, HL7 messaging; FHIR messaging or REST with agreed profiles
+            </div>
+            <div class="note">
+                Enables trusted, standardized system-to-system workflows
+            </div>
+        </div>
+        <div class="category-badge">AI</div>
+    </div>
+
+    <!-- MCP SERVER -->
+    <div class="card component-card artificial-intelligence">
+        <div class="cost-section">Cost: 3 points</div>
+        <div class="card-header">
+            <div class="card-title">MCP SERVER</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Model Context Protocol server exposing tools and data sources to AI agents
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Give LLMs or agents access to FHIR stores, terminology, or APIs so they can query and act on health data within a defined scope
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> MCP (Model Context Protocol); FHIR for health data
+            </div>
+            <div class="note">
+                Emerging pattern for AI tool use and context injection in healthcare apps
+            </div>
+        </div>
+        <div class="category-badge">AI</div>
+    </div>
+
+    <div class="page-break"></div>
+    <div class="section-header">NOTIFICATION SERVICES</div>
+    
+    <!-- EMAIL NOTIFICATION -->
+    <div class="card component-card notification">
+        <div class="cost-section">Cost: 2 points</div>
+        <div class="card-header">
+            <div class="card-title">EMAIL NOTIFICATION</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Email-based alerts and notifications
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Non-urgent communications, reports
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> SMTP, FHIR Communication
+            </div>
+            <div class="note">
+                Must handle privacy and consent requirements
+            </div>
+        </div>
+        <div class="category-badge">NOTIFICATION</div>
+    </div>
+
+    <!-- SMS NOTIFICATION -->
+    <div class="card component-card notification">
+        <div class="cost-section">Cost: 2 points</div>
+        <div class="card-header">
+            <div class="card-title">SMS NOTIFICATION</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Text message alerts and reminders
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Urgent alerts, appointment reminders
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> SMS gateways, FHIR Communication
+            </div>
+            <div class="note">
+                Fast delivery for time-sensitive alerts
+            </div>
+        </div>
+        <div class="category-badge">NOTIFICATION</div>
+    </div>
+
+    <!-- WHATSAPP INTEGRATION -->
+    <div class="card component-card notification">
+        <div class="cost-section">Cost: 2 points</div>
+        <div class="card-header">
+            <div class="card-title">WHATSAPP INTEGRATION</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> WhatsApp messaging for healthcare
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Patient engagement, care follow-up
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> WhatsApp Business API
+            </div>
+            <div class="note">
+                Popular globally (34% market share)
+            </div>
+        </div>
+        <div class="category-badge">NOTIFICATION</div>
+    </div>
+
+    <!-- EHR PUSH NOTIFICATIONS -->
+    <div class="card component-card notification">
+        <div class="cost-section">Cost: 2 points</div>
+        <div class="card-header">
+            <div class="card-title">EHR PUSH NOTIFICATIONS</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Direct EHR system notifications
+            </div>
+            <div class="use-case">
+                <strong>Use Case:</strong> Clinical alerts, system updates
+            </div>
+            <div class="standards">
+                <strong>Standards:</strong> EHR-specific APIs
+            </div>
+            <div class="note">
+                Security handled by existing EHR infrastructure
+            </div>
+        </div>
+        <div class="category-badge">NOTIFICATION</div>
+    </div>
+
+    <div class="page-break"></div>
+    <div class="section-header">ORGANIZATIONAL PRECONDITIONS</div>
+    
+    <!-- REGULATIONS -->
+    <div class="card precondition-card precondition-organizational">
+        <div class="cost-section">Must Have</div>
+        <div class="card-header">
+            <div class="card-title">REGULATIONS</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Regulatory compliance framework
+            </div>
+            <div class="use-case">
+                <strong>Examples:</strong> GDPR, HIPAA, local data protection laws
+            </div>
+            <div class="note">
+                Required before any data exchange
+            </div>
+        </div>
+        <div class="category-badge">PRECONDITION</div>
+    </div>
+
+    <!-- LAWS -->
+    <div class="card precondition-card precondition-organizational">
+        <div class="cost-section">Must Have</div>
+        <div class="card-header">
+            <div class="card-title">LAWS</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Legal framework for health information
+            </div>
+            <div class="use-case">
+                <strong>Examples:</strong> Patient rights legislation, privacy laws
+            </div>
+            <div class="note">
+                Legal basis for interoperability
+            </div>
+        </div>
+        <div class="category-badge">PRECONDITION</div>
+    </div>
+
+    <!-- ORGANIZATIONAL AGREEMENTS -->
+    <div class="card precondition-card precondition-organizational">
+        <div class="cost-section">Must Have</div>
+        <div class="card-header">
+            <div class="card-title">ORGANIZATIONAL AGREEMENTS</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Inter-organizational data exchange contracts
+            </div>
+            <div class="use-case">
+                <strong>Examples:</strong> Data sharing agreements, MOUs
+            </div>
+            <div class="note">
+                Establishes trust and responsibilities
+            </div>
+        </div>
+        <div class="category-badge">PRECONDITION</div>
+    </div>
+
+    <div class="page-break"></div>
+    <div class="section-header">SEMANTIC PRECONDITIONS - CONCEPTS</div>
+    
+    <!-- MEDICATION CONCEPTS -->
+    <div class="card precondition-card precondition-concepts">
+        <div class="cost-section">Cost: 2 points</div>
+        <div class="card-header">
+            <div class="card-title">MEDICATION CONCEPTS</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Standardized medication terminology
+            </div>
+            <div class="use-case">
+                <strong>Examples:</strong> RxNorm, ATC, drug interaction codes
+            </div>
+            <div class="note">
+                Critical for prescribing safety
+            </div>
+        </div>
+        <div class="category-badge">CONCEPTS</div>
+    </div>
+
+    <!-- IMMUNIZATION CONCEPTS -->
+    <div class="card precondition-card precondition-concepts">
+        <div class="cost-section">Cost: 1 point</div>
+        <div class="card-header">
+            <div class="card-title">IMMUNIZATION CONCEPTS</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Vaccine and immunization terminology
+            </div>
+            <div class="use-case">
+                <strong>Examples:</strong> CVX, MVX, vaccination schedules
+            </div>
+            <div class="note">
+                Essential for public health programs
+            </div>
+        </div>
+        <div class="category-badge">CONCEPTS</div>
+    </div>
+
+    <!-- VITAL SIGNS CONCEPTS -->
+    <div class="card precondition-card precondition-concepts">
+        <div class="cost-section">Cost: 1 point</div>
+        <div class="card-header">
+            <div class="card-title">VITAL SIGNS CONCEPTS</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Standardized vital sign measurements
+            </div>
+            <div class="use-case">
+                <strong>Examples:</strong> LOINC codes, standard units
+            </div>
+            <div class="note">
+                Foundation for patient monitoring
+            </div>
+        </div>
+        <div class="category-badge">CONCEPTS</div>
+    </div>
+
+    <!-- SERVICE CONCEPTS -->
+    <div class="card precondition-card precondition-concepts">
+        <div class="cost-section">Cost: 2 points</div>
+        <div class="card-header">
+            <div class="card-title">SERVICE CONCEPTS</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Healthcare service classification
+            </div>
+            <div class="use-case">
+                <strong>Examples:</strong> CPT, ICD-10-PCS, service taxonomies
+            </div>
+            <div class="note">
+                Required for billing and service coordination
+            </div>
+        </div>
+        <div class="category-badge">CONCEPTS</div>
+    </div>
+
+    <!-- DIAGNOSTIC SERVICE CONCEPTS -->
+    <div class="card precondition-card precondition-concepts">
+        <div class="cost-section">Cost: 2 points</div>
+        <div class="card-header">
+            <div class="card-title">DIAGNOSTIC SERVICE CONCEPTS</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Diagnostic procedure terminology
+            </div>
+            <div class="use-case">
+                <strong>Examples:</strong> LOINC, DICOM, diagnostic codes
+            </div>
+            <div class="note">
+                Enables diagnostic result integration
+            </div>
+        </div>
+        <div class="category-badge">CONCEPTS</div>
+    </div>
+
+    <!-- DIAGNOSTIC RESULT CONCEPTS -->
+    <div class="card precondition-card precondition-concepts">
+        <div class="cost-section">Cost: 2 points</div>
+        <div class="card-header">
+            <div class="card-title">DIAGNOSTIC RESULT CONCEPTS</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Lab and imaging result terminology
+            </div>
+            <div class="use-case">
+                <strong>Examples:</strong> LOINC, SNOMED CT, reference ranges
+            </div>
+            <div class="note">
+                Critical for clinical decision-making
+            </div>
+        </div>
+        <div class="category-badge">CONCEPTS</div>
+    </div>
+
+    <!-- OBSERVATION CONCEPTS -->
+    <div class="card precondition-card precondition-concepts">
+        <div class="cost-section">Cost: 1 point</div>
+        <div class="card-header">
+            <div class="card-title">OBSERVATION CONCEPTS</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Clinical observation terminology
+            </div>
+            <div class="use-case">
+                <strong>Examples:</strong> LOINC, assessment scales, questionnaires
+            </div>
+            <div class="note">
+                Captures subjective and objective findings
+            </div>
+        </div>
+        <div class="category-badge">CONCEPTS</div>
+    </div>
+
+    <!-- CONDITION CONCEPTS -->
+    <div class="card precondition-card precondition-concepts">
+        <div class="cost-section">Cost: 3 points</div>
+        <div class="card-header">
+            <div class="card-title">CONDITION CONCEPTS</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Disease and condition classification
+            </div>
+            <div class="use-case">
+                <strong>Examples:</strong> ICD-10, SNOMED CT, condition codes
+            </div>
+            <div class="note">
+                Foundation for diagnosis and epidemiology
+            </div>
+        </div>
+        <div class="category-badge">CONCEPTS</div>
+    </div>
+
+    <!-- ALLERGY CONCEPTS -->
+    <div class="card precondition-card precondition-concepts">
+        <div class="cost-section">Cost: 2 points</div>
+        <div class="card-header">
+            <div class="card-title">ALLERGY CONCEPTS</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Allergy and adverse reaction terminology
+            </div>
+            <div class="use-case">
+                <strong>Examples:</strong> UNII, severity scales, reaction types
+            </div>
+            <div class="note">
+                Critical for patient safety
+            </div>
+        </div>
+        <div class="category-badge">CONCEPTS</div>
+    </div>
+
+    <div class="page-break"></div>
+    <div class="section-header">SEMANTIC PRECONDITIONS - ENTITY IDENTIFICATION</div>
+    
+    <!-- PATIENT IDENTIFICATION -->
+    <div class="card precondition-card precondition-identification">
+        <div class="cost-section">Cost: 3 points</div>
+        <div class="card-header">
+            <div class="card-title">PATIENT IDENTIFICATION</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Unique patient identification systems
+            </div>
+            <div class="use-case">
+                <strong>Examples:</strong> National ID, biometrics, barcode codes
+            </div>
+            <div class="note">
+                Foundation for care continuity
+            </div>
+        </div>
+        <div class="category-badge">IDENTIFICATION</div>
+    </div>
+
+    <!-- ORGANIZATION IDENTIFICATION -->
+    <div class="card precondition-card precondition-identification">
+        <div class="cost-section">Cost: 2 points</div>
+        <div class="card-header">
+            <div class="card-title">ORGANIZATION IDENTIFICATION</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Healthcare organization identification
+            </div>
+            <div class="use-case">
+                <strong>Examples:</strong> Provider IDs, network codes
+            </div>
+            <div class="note">
+                Enables multi-organizational exchange
+            </div>
+        </div>
+        <div class="category-badge">IDENTIFICATION</div>
+    </div>
+
+    <!-- LOCATION IDENTIFICATION -->
+    <div class="card precondition-card precondition-identification">
+        <div class="cost-section">Cost: 1 point</div>
+        <div class="card-header">
+            <div class="card-title">LOCATION IDENTIFICATION</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Healthcare facility identification
+            </div>
+            <div class="use-case">
+                <strong>Examples:</strong> Room codes, department IDs
+            </div>
+            <div class="note">
+                Important for resource management
+            </div>
+        </div>
+        <div class="category-badge">IDENTIFICATION</div>
+    </div>
+
+    <!-- DEVICE IDENTIFICATION -->
+    <div class="card precondition-card precondition-identification">
+        <div class="cost-section">Cost: 2 points</div>
+        <div class="card-header">
+            <div class="card-title">DEVICE IDENTIFICATION</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Medical device identification
+            </div>
+            <div class="use-case">
+                <strong>Examples:</strong> UDI, device registries
+            </div>
+            <div class="note">
+                Enables device traceability
+            </div>
+        </div>
+        <div class="category-badge">IDENTIFICATION</div>
+    </div>
+
+    <!-- PRACTITIONER IDENTIFICATION -->
+    <div class="card precondition-card precondition-identification">
+        <div class="cost-section">Cost: 2 points</div>
+        <div class="card-header">
+            <div class="card-title">PRACTITIONER IDENTIFICATION</div>
+        </div>
+        <div class="card-content">
+            <div class="function">
+                <strong>Function:</strong> Healthcare provider identification
+            </div>
+            <div class="use-case">
+                <strong>Examples:</strong> License numbers, certification codes
+            </div>
+            <div class="note">
+                Foundation for clinical accountability
+            </div>
+        </div>
+        <div class="category-badge">IDENTIFICATION</div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.card').forEach(function(card, i) {
+            var part = document.createElement('div');
+            part.className = 'part-number';
+            part.textContent = String(i + 1).padStart(3, '0');
+            card.appendChild(part);
+        });
+    </script>
+</body>
+</html>

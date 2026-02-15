@@ -1,0 +1,446 @@
+[
+  {
+    "id": 1,
+    "title": "IMAGE REPOSITORY",
+    "category": "STORE",
+    "description": "Description: This service can interpret and analyze visual data and derive meaningful information from digital images or videos. Some typical real-world applications in healthcare include Medical Image Analysis, Surgical Guidance, Disease Detection, Automated Cell Counting and Patient Monitoring. It can also be used process manually created or scanned documents and transform them into processable entities. Example: Amazon Rekognition, Google Vision AI, Azure AI Vision . Open Source: OpenCV ( https://opencv.org/ )"
+  },
+  {
+    "id": 2,
+    "title": "DOCUMENT STORE",
+    "category": "STORE",
+    "description": "Description: A document store enables storage, searching and access to Clinical Documents. The search process is usually through something called 'a document registry'. Registries usually store the metadata for the documents (patient, author, document type/class, date, encounter, organizations involved, purposed audience – organization or individual providers, etc.). The actual documents are stored in a 'document repository' . A registry has also a pointer to each document in a repository. Documents can be CDA R2, PDFs, FHIR Documents, scanned documents of photos, etc. Example: One typical example of DS is any HIE in the USA"
+  },
+  {
+    "id": 3,
+    "title": "GRANULAR DATA STORE",
+    "category": "STORE",
+    "description": "Description: A clinical data repository (CDR) that consolidates clinical data from various sources to provide a centralized, patient-centric view of healthcare information. It enables patients,  healthcare providers and researchers to access and analyze patient data for improved care and research. FHIR CDR stores information in FHIR resource format (also called 'Native FHIR Servers'). The CDR vendor can also provide FHIR APIs to an existing non-FHIR clinical data store. Example: Several vendors provide FHIR GDS: Smile CDR / FHIR HAPI (open source), Google Healthcare API, Azure Health Data Services, Intersystem Iris, etc. Granular as opposed to 'document' store : A GDS stores each piece of information on its own: allergies, lab results, procedures, encounters, etc."
+  },
+  {
+    "id": 4,
+    "title": "AUTHENTICATION",
+    "category": "INFRA",
+    "description": "Description: Any client sends the request to an authorization server, which first verifies the user's identity credentials through authentication mechanisms like OAuth 2.0 or OpenID Connect. This process ensures the user is who they claim to be. Usually, the authentication service will provide a TOKEN, which will be used by the client instead of the actual credentials. Example: Each cloud vendor provides its own authentication service. Most of them support oAuth2. A widely used open-source authentication service is KeyCloak  ( https://www.keycloak.org/ ) One of the discussions in the FHIR Community (FAST Accelerator) is about authentication without registration in every server (building trust at scale)"
+  },
+  {
+    "id": 5,
+    "title": "AUTHORIZATION",
+    "category": "INFRA",
+    "description": "Description: The authorization server checks if the user role allows access – read or write- to the requested data (these are called 'scopes' ) Example: The most common scope definition for FHIR is in Smart-on-FHIR. In V2.2 Access can be defined for each FHIR Resource Type and Method (create, read, update, delete, search). “patient/Condition.rs patient/AllergyIntolerance.rs” means 'The user can search and read the conditions and allergies for the patient in context' Some cloud platforms define their own scopes and engines."
+  },
+  {
+    "id": 6,
+    "title": "AUDIT LOG",
+    "category": "INFRA",
+    "description": "Description: All systems must ensure that audit logs are created and maintained , with an adequate level of auditing. Audit logs should be held for a period in compliance with local regulations. The Audit Log service also needs to provide access to the audit logs to administrators, and sometimes even to patients (&quot;Who has accessed my records?&quot;) Almost no offer provide support for the AuditEvent report, and some cloud vendors provide their specific audit scheme. Example: Basic Audit Log Patterns (IHE)"
+  },
+  {
+    "id": 7,
+    "title": "API GATEWAY",
+    "category": "INFRA",
+    "description": "Description: A centralized entry point for managing interactions between clients and backend services in a microservices architecture or other systems. It acts as a reverse proxy, routing client requests to the appropriate service and often performs cross-cutting tasks like authentication, load balancing, service discovery, transforming, monitoring, logging, caching and throttling Different cloud vendors provide their own tool that works seamlessly in their own environment (Google Apigee, Azure API Management, Amazon API Gateway, etc.) Think of an API Gateway as a modern, light-weight version of an ESB (Enterprise Service Bus) Example - Open-Source Offerings: NGINX, APIsix, Kong Community Edition, etc. Example - FHIR Gateway: https://google.github.io/fhir-gateway/"
+  },
+  {
+    "id": 8,
+    "title": "CONSENT",
+    "category": "INFRA",
+    "description": "Description: Patient Consent management is the central component in a consent ecosystem and at the core of a scalable consent architecture. This project is about answering the question &quot;is it possible to determine if payer/provider X have authority to view healthcare data Y about patient Z?&quot;. Consent involves defining which roles can access which specific information for which intended use, and the granularity and opportunity (opt-in vs opt-out) is defined at the project level, because it depends on local laws and regulations. Consent Management will usually have several components, covering how to define it, store it, and implement it. Example: https://cloud.google.com/healthcare-api/docs/concepts/consent-model (based on the Consent FHIR resource)"
+  },
+  {
+    "id": 9,
+    "title": "DIGITAL SIGNATURE",
+    "category": "INFRA",
+    "description": "Description: Provides the infrastructure for Digital Signature, also called PKI: certificate generation and retrieval and revoking, time stamping, signature validation, etc. Ensures authenticity, integrity and non-repudiation. FHIR enables the use of the Provenance resource to store the actual signature for a resource or document. Some DS implementations create a detached document with the signature. Example: NHS Digital Signature Service : https://digital.nhs.uk/developer/api-catalogue/digital-signature-service"
+  },
+  {
+    "id": 10,
+    "title": "PATIENT IDENTITY",
+    "category": "REGISTRY",
+    "description": "Description: Also called MPI (Master Patient Index). It can be a centralized and/or federated database within a healthcare organization (region, country) that maintains unique identifiers and demographic information for all patients, linking their records across different systems and facilities. Single source of truth for patient identification Ensures unique patient identification, prevents duplicate records Key to interoperability and care continuity Example Open-Source Offerings: FHIR HAPI (MDM option) – See https://hapifhir.io/hapi-fhir/docs/server_jpa_mdm/mdm.html"
+  },
+  {
+    "id": 11,
+    "title": "PRACTITIONER IDENTITY",
+    "category": "REGISTRY",
+    "description": "Description: A provider directory involves identification for organizations, professionals working for them, and facilities or locations where care is delivered. Practitioners are usually identified in their roles for each organization (remember that the same person can perform different jobs for different organizations). These directories can be federated (querying multiple services) or synchronized (single source of truth) Example Open-Source Offerings: FHIR HAPI (MDM option)"
+  },
+  {
+    "id": 12,
+    "title": "ORGANIZATION IDENTITY",
+    "category": "REGISTRY",
+    "description": "Description: A provider directory involves identification for organizations, professionals working for them, and facilities or locations where care is delivered. Practitioners are usually identified in their roles for each organization (remember that the same person can perform different jobs for different organizations). These directories can be federated (querying multiple services) or synchronized (single source of truth) Example Open-Source Offerings: FHIR HAPI (MDM option)"
+  },
+  {
+    "id": 13,
+    "title": "DEVICE IDENTITY",
+    "category": "REGISTRY",
+    "description": "Description: A database with unique identification and attributes for all devices used in an organization: imaging devices, laboratory analyzers, ICU monitors (pocd), implantable devices (phd), wearables provided to patients (phd)\t(etc.) Example: US Core Implantable Device"
+  },
+  {
+    "id": 14,
+    "title": "MESSAGE QUEUE",
+    "category": "INTEGRATION",
+    "description": "Description: This service allow asynchronous communication between other components by acting as a temporary storage for messages. Usually they will define a producer, a queue, and a consumer. There are different levels of complexity and features (priority, topic definition, distributed processing, replay of messages, etc. Examples: Amazon SQS, RabbitMQ, Apache Kafka, Azure Service Bus MQs can be used as transport for FHIR Messages or as the basis for FHIR Subscriptions, but that's not the only place for this kind of component in your architecture: message queues enable the implementation of event driven architectures."
+  },
+  {
+    "id": 15,
+    "title": "FHIR GATEWAY",
+    "category": "INTEGRATION",
+    "description": "Description: A centralized entry point for managing interactions between clients and backend services in a microservices architecture or other systems. It acts as a reverse proxy, routing client requests to the appropriate service and often performs cross-cutting tasks like authentication, load balancing, service discovery, transforming, monitoring, logging, caching and throttling Different cloud vendors provide their own tool that works seamlessly in their own environment (Google Apigee, Azure API Management, Amazon API Gateway, etc.) Think of an API Gateway as a modern, light-weight version of an ESB (Enterprise Service Bus) Example - Open-Source Offerings: NGINX, APIsix, Kong Community Edition, etc. Example - FHIR Gateway: https://google.github.io/fhir-gateway/"
+  },
+  {
+    "id": 16,
+    "title": "FHIR TERMINOLOGY SERVER",
+    "category": "INTEGRATION",
+    "description": "Description: This service provides standardized access to terminology, through support for the Terminology Services FHIR Specification. This allows any application or other servers to validate codes against defined value sets, populate combo boxes, map a code from one code system to another, etc. Sometimes the terminology endpoint is &quot;the door&quot; to a federation or ecosystem terminology server (some terminology servers are specialized in specific code systems or value sets or require paid or assigned licenses). Examples: FHIR HAPI provides an open-source Terminology Server out of the box. CSIRO provides Ontoserver, a terminology server with authoring and distribution capabilities. Regenstrief (LOINC), VSAC and SNOMED provide their own FHIR-enabled services for their terminologies. https://github.com/wardle/hades is another terminology server (open-source)"
+  },
+  {
+    "id": 17,
+    "title": "FHIR MAPPING SERVICE",
+    "category": "INTEGRATION",
+    "description": "Description: Perform transformation from a syntax to others. Source Syntax can be an HL7 Standard (V2.x, CDA R2), arbitrary JSON or XML, openEHR instances, CSV or XLS file format, etc. Target Syntax usually is FHIR (this is called INGESTION), but this can be reversed too. Very often transformation includes terminology mappings and completing elements with fixed values or values from other sources. HL7 provides suggested mappings from HL7 V2.x and CDA/CCDA but not an open-source engine. Example: There are several commercial offerings: Mirth, Intersystems, Infor, etc. Azure and Google provide a mapping language and transformation engine in their FHIR Cloud environments Same for FHIR Server vendors: Aidbox, Smile CDR, Vonk, etc."
+  },
+  {
+    "id": 18,
+    "title": "FHIR BULK DATA ACCESS",
+    "category": "INTEGRATION",
+    "description": "Description: This service will accept a $export operation, and process it: The operation parameters include which resources to extract, criteria for inclusion, specific patient group to target, date last changed, file storage target, etc. After the operation is accepted, the service will provide a status endpoint for operation monitoring. Then it will gather the required data and create one or more files (one per resource type) with the requested resources for the client to download. Example: Since it is required by US regulations, most FHIR Native servers and EHR vendors support $export. The only problem is… performance . Make sure it meets your expectations."
+  },
+  {
+    "id": 19,
+    "title": "FHIR SUBSCRIPTION SERVICE",
+    "category": "INTEGRATION",
+    "description": "Description: Suscription Services are like message queues. We describe this component separately because there is a FHIR Specification for this: Using a FHIR-based subscription service you can choose a &quot;Subscription Topic&quot; from the server menu, this usually define - resource class (example: Patient) - filter (which resources, like search criteria) - how to notify your system: protocol (webhook, RESTful, etc.) and type (just an alert, id of the resources, full resource) Microsoft Azure and HAPI FHIR implement FHIR Subscriptions. Google Healthcare has its own pub/sub definition. Example: https://smilecdr.com/docs/subscription/introduction.html"
+  },
+  {
+    "id": 20,
+    "title": "FHIR OPERATIONS",
+    "category": "INTEGRATION",
+    "description": "Description: This is the only component or service we thought that we would need! Something that will have access to our data and can answer to a GET/PUT/POST/DELETE. Variants: In front (or as part) of native FHIR server (see GDS): just return/update  the resources requested by the clients. In front of a non-FHIR data server or API: this is called FHIR Façade: translate from/to FHIR format the data the server has behind Which API for what?: The /metadata method will return the CapabilityStatement"
+  },
+  {
+    "id": 21,
+    "title": "ARTIFACT TRANSFORMATION ENGINE",
+    "category": "INTEGRATION",
+    "description": "Description: Perform transformation from a syntax to others. Source Syntax can be an HL7 Standard (V2.x, CDA R2), arbitrary JSON or XML, openEHR instances, CSV or XLS file format, etc. Target Syntax usually is FHIR (this is called INGESTION), but this can be reversed too. Very often transformation includes terminology mappings and completing elements with fixed values or values from other sources. HL7 provides suggested mappings from HL7 V2.x and CDA/CCDA but not an open-source engine. Example: There are several commercial offerings: Mirth, Intersystems, Infor, etc. Azure and Google provide a mapping language and transformation engine in their FHIR Cloud environments Same for FHIR Server vendors: Aidbox, Smile CDR, Vonk, etc."
+  },
+  {
+    "id": 22,
+    "title": "CDS HOOKS SERVICE",
+    "category": "INTEGRATION",
+    "description": "Description: A clinical decision support (CDS) uses the context and patient clinical information to provide guidelines around next steps for patient care. The CDS Hooks Standard allow CDS to work through a standard API (now 2.0) It defines how to describe, register, discover, secure, invoke and get the results for each service. Uses FHIR Resources to represent clinical information and cards to represent the output of the service"
+  },
+  {
+    "id": 23,
+    "title": "CQL ENGINE",
+    "category": "INTEGRATION",
+    "description": "Description: This service will interpret and process CQL expressions, used to calculate quality measures and detect gaps in care. To process them, it needs access to the required FHIR resources through a FHIR store. Example: Several providers have their own CQL engine: HAPI FHIR has its own CQL execution engine https://hapifhir.io/hapi-fhir/docs/clinical_reasoning/cql.html FIRE.LY also has a .net based CQL engine https://github.com/FirelyTeam/firely-cql-sdk Google provides an (experimental) CQL engine https://github.com/google/cql"
+  },
+  {
+    "id": 24,
+    "title": "FHIR BULK IMPORT",
+    "category": "INTEGRATION",
+    "description": "Description: This service provides a way to incorporate several thousands of records into an existing FHIR Store. (use case: registries initial load, migrations, etc.) There is no standardized way yet to invoke it –there is discussion – see bibliography below Each FHIR CDR vendor creates its own mechanism, rules and parameters. Performance is very important so some integrity controls can be turned off during bulk-import operations. Example: https://cloud.google.com/healthcare-api/docs/concepts/fhir-import"
+  },
+  {
+    "id": 25,
+    "title": "FHIR RESTFUL API",
+    "category": "INTEGRATION",
+    "description": "Description: This is the only component or service we thought that we would need! Something that will have access to our data and can answer to a GET/PUT/POST/DELETE. Variants: In front (or as part) of native FHIR server (see GDS): just return/update  the resources requested by the clients. In front of a non-FHIR data server or API: this is called FHIR Façade: translate from/to FHIR format the data the server has behind Which API for what?: The /metadata method will return the CapabilityStatement"
+  },
+  {
+    "id": 26,
+    "title": "IPS GENERATOR",
+    "category": "INTEGRATION",
+    "description": "Description: This component will create an International Patient Summary document based on the data about a patient. The data may be stored in a FHIR Server or accessible thru a façade or proprietary API. The URL for the IPS can be embedded in a Smart Health Links QR Code Example: FHIR HAPI Servers support out of the box the $summary operation. Applied to a patient, it will return a valid IPS document with all mandatory sections populated Try it with the reference server: https://hl7-ips-server.hl7.org/fhir/Patient/63/$summary"
+  },
+  {
+    "id": 27,
+    "title": "SMART-ON-FHIR APPS",
+    "category": "INTEGRATION",
+    "description": "Description: A way to integrate an app or web site to an existing EHR. It defines how to launch the app from the EHR allowing also data access through FHIR Resources. It also helps to specify authorization through something called 'scopes': which kind of resources can be read/written, and for which set (only a specific patient in context, all her patients' records for the clinician, etc.) The underlying EHR or software needs to support this specification, but your project can also include a gallery of SoF Apps."
+  },
+  {
+    "id": 28,
+    "title": "DE-IDENTIFICATION",
+    "category": "SECONDARY USE",
+    "description": "Description: This service needs to apply de-identification algorithm to the exported resources. It involves removal or masking of relevant patient demographics (identifiers, locations, names, etc.) to ensure healthcare information confidentiality. Example: FHIR Cloud Vendors provide strategies to de-identify patients while creating exports (Microsoft) or the option to create a new &quot;de-identified&quot; store  before exporting (Google). Regulations for De-Identification may be different in each country and project: vendors usually provide also a scripting language to customize  the de-identification strategy (removal of fields, use fixed values, use random values in a specified range, change slightly the values, etc.)"
+  },
+  {
+    "id": 29,
+    "title": "ANALYTICS ENGINE",
+    "category": "SECONDARY USE",
+    "description": "Description: This service will provide a standardized data layer to access any FHIR Store using plain SQL, through processing standard views to simplify nesting, choices, extensions, etc. Not all vendors support the specification which is not an official HL7 IG yet. Example: SQL-on-FHIR is supported by FHIR Aidbox (Health Samurai) Google Healthcare (Google) Pathling (CSIRO)"
+  },
+  {
+    "id": 30,
+    "title": "REPORTING ENGINE",
+    "category": "SECONDARY USE",
+    "description": "Description: This service will provide a standardized data layer to access any FHIR Store using plain SQL, through processing standard views to simplify nesting, choices, extensions, etc. Not all vendors support the specification which is not an official HL7 IG yet. Example: SQL-on-FHIR is supported by FHIR Aidbox (Health Samurai) Google Healthcare (Google) Pathling (CSIRO)"
+  },
+  {
+    "id": 31,
+    "title": "DATA WAREHOUSE",
+    "category": "SECONDARY USE",
+    "description": "Description: A clinical data repository (CDR) that consolidates clinical data from various sources to provide a centralized, patient-centric view of healthcare information. It enables patients,  healthcare providers and researchers to access and analyze patient data for improved care and research. FHIR CDR stores information in FHIR resource format (also called 'Native FHIR Servers'). The CDR vendor can also provide FHIR APIs to an existing non-FHIR clinical data store. Example: Several vendors provide FHIR GDS: Smile CDR / FHIR HAPI (open source), Google Healthcare API, Azure Health Data Services, Intersystem Iris, etc. Granular as opposed to 'document' store : A GDS stores each piece of information on its own: allergies, lab results, procedures, encounters, etc."
+  },
+  {
+    "id": 32,
+    "title": "FHIR BULK EXPORT",
+    "category": "SECONDARY USE",
+    "description": "Description: This service will accept a $export operation, and process it: The operation parameters include which resources to extract, criteria for inclusion, specific patient group to target, date last changed, file storage target, etc. After the operation is accepted, the service will provide a status endpoint for operation monitoring. Then it will gather the required data and create one or more files (one per resource type) with the requested resources for the client to download. Example: Since it is required by US regulations, most FHIR Native servers and EHR vendors support $export. The only problem is… performance . Make sure it meets your expectations."
+  },
+  {
+    "id": 33,
+    "title": "FHIR-TO-OMOP",
+    "category": "SECONDARY USE",
+    "description": "Description: This service will transform FHIR resources into the OMOP SQL format. We are including this service in this category because you will not usually create ONE patient for OMOP, it's for population health analysis and measures. OMOP is widely used globally for data analysis. It's a combination of a SQL Schema with a robust terminology system. There is no official mapping yet, but several active projects. There are also some projects working on OMOP-FHIR conversion Example Conversor: https://github.com/OHDSI/FhirToCdm"
+  },
+  {
+    "id": 34,
+    "title": "SQL-ON-FHIR",
+    "category": "SECONDARY USE",
+    "description": "Description: This service will provide a standardized data layer to access any FHIR Store using plain SQL, through processing standard views to simplify nesting, choices, extensions, etc. Not all vendors support the specification which is not an official HL7 IG yet. Example: SQL-on-FHIR is supported by FHIR Aidbox (Health Samurai) Google Healthcare (Google) Pathling (CSIRO)"
+  },
+  {
+    "id": 35,
+    "title": "FHIR-TO-PARQUET",
+    "category": "SECONDARY USE",
+    "description": "Description: This service will convert FHIR resources into Parquet format. Parquet is widely used for ingesting data for analytics and ML. There is no standard specification for the conversion. One file for each resource type will be generated. Example: Google created a new open-source component called FHIR Data Pipes ETL for FHIR to Parquet automatic conversion. Microsoft uses a Synapse pipeline to get information from the FHIR Store to an Azure Data Lake"
+  },
+  {
+    "id": 36,
+    "title": "RESOURCE VALIDATION",
+    "category": "VALIDATION",
+    "description": "Function: FHIR resource structure validation Use Case: Schema, schematron, profile validation Standards: FHIR Validation Three levels: schema, schematron, profile"
+  },
+  {
+    "id": 37,
+    "title": "PROFILE VALIDATION",
+    "category": "VALIDATION",
+    "description": "Function: FHIR profile compliance validation Use Case: Implementation guide compliance Standards: FHIR StructureDefinition Ensures data meets specific requirements"
+  },
+  {
+    "id": 38,
+    "title": "TERMINOLOGY VALIDATION",
+    "category": "VALIDATION",
+    "description": "Description: This service provides standardized access to terminology, through support for the Terminology Services FHIR Specification. This allows any application or other servers to validate codes against defined value sets, populate combo boxes, map a code from one code system to another, etc. Sometimes the terminology endpoint is &quot;the door&quot; to a federation or ecosystem terminology server (some terminology servers are specialized in specific code systems or value sets or require paid or assigned licenses). Examples: FHIR HAPI provides an open-source Terminology Server out of the box. CSIRO provides Ontoserver, a terminology server with authoring and distribution capabilities. Regenstrief (LOINC), VSAC and SNOMED provide their own FHIR-enabled services for their terminologies. https://github.com/wardle/hades is another terminology server (open-source)"
+  },
+  {
+    "id": 39,
+    "title": "BUSINESS RULE VALIDATION",
+    "category": "VALIDATION",
+    "description": "Function: Custom business logic validation Use Case: Organization-specific rule application Standards: CQL, BPMN, Custom Rules Implements local validation requirements"
+  },
+  {
+    "id": 40,
+    "title": "DATA QUALITY VERIFICATION",
+    "category": "VALIDATION",
+    "description": "Function: Data completeness and consistency validation Use Case: Quality assurance, data integrity Standards: Data Quality Frameworks Ensures data meets quality standards"
+  },
+  {
+    "id": 41,
+    "title": "TERMINOLOGY ACCESS",
+    "category": "VALIDATION",
+    "description": "Description: This service provides standardized access to terminology, through support for the Terminology Services FHIR Specification. This allows any application or other servers to validate codes against defined value sets, populate combo boxes, map a code from one code system to another, etc. Sometimes the terminology endpoint is &quot;the door&quot; to a federation or ecosystem terminology server (some terminology servers are specialized in specific code systems or value sets or require paid or assigned licenses). Examples: FHIR HAPI provides an open-source Terminology Server out of the box. CSIRO provides Ontoserver, a terminology server with authoring and distribution capabilities. Regenstrief (LOINC), VSAC and SNOMED provide their own FHIR-enabled services for their terminologies. https://github.com/wardle/hades is another terminology server (open-source)"
+  },
+  {
+    "id": 42,
+    "title": "TERMINOLOGY AUTHORING AND DISTRIBUTION",
+    "category": "VALIDATION",
+    "description": "Description: This service allows creation and maintenance of ValueSets, Code Systems, and Concept Maps. It also provides a mechanism for terminology import/export. Finally, it can facilitate distribution of terminology between different sites, usually through a hierarchy or syndication scheme Example: CSIRO (AU) offers a syndicated terminology server: Ontomed"
+  },
+  {
+    "id": 43,
+    "title": "QUESTIONNAIRE, MEDICATION AND MEASURE DEFINITIONS",
+    "category": "VALIDATION",
+    "description": "Description: This service allows the authoring and access to what is called &quot;Knowledge Representation Resources&quot; or &quot;Canonical Resources&quot;. With these kind of FHIR resources you can semantically represent and exchange library, medication, activity, procedure, guideline, questionnaire and measure definitions. Examples: https://lhcforms.nlm.nih.gov/ Has several tools for defining questionnaires"
+  },
+  {
+    "id": 44,
+    "title": "LANGUAGE TRANSLATION",
+    "category": "AI",
+    "description": "Description: This service is a &quot;special case&quot; of a natural language processor. It starts by recognizing the meaning of a natural language fragment, but the output is the same fragment in a different natural language. Useful in healthcare if you have to deal with cross borders patient summaries, or patients not able to speak the local language. Example: Amazon Translate, Azure Translator, Google Cloud Translation"
+  },
+  {
+    "id": 45,
+    "title": "CLINICAL DECISION SUPPORT",
+    "category": "AI",
+    "description": "Function: AI-driven clinical recommendations Use Case: Treatment suggestions, risk assessment Standards: CDS Hooks, FHIR Enhances clinical decision-making"
+  },
+  {
+    "id": 46,
+    "title": "NATURAL LANGUAGE PROCESSING",
+    "category": "AI",
+    "description": "Description: A service that understands, interpret, and generate human language. Remember that this can be in written or spoken format (so an &quot;ambient&quot; system is also an NLP service) Some applications: extract information from structured text, chat bots, sentiment analysis, medical coding, &quot;ambient&quot; systems : hear the conversation between care givers and patients and create the draft documentation Example: Amazon (Comprehend, Transcribe, Lex, HealthScribe) Azure (LUIS, Speech Services, Nuance DAX), Google (Cloud Natural Language API, Healthcare NLP, Speech-to-Text/Text to Speech) Open-Source: Apache cTAKES, Whisper+MedSpacCY"
+  },
+  {
+    "id": 47,
+    "title": "MACHINE LEARNING ENGINE",
+    "category": "AI",
+    "description": "Description: Allows ingesting and processing datasets –also from FHIR NDJSON or Parquet) to create, develop, and train models Examples: Amazon SageMaker Azure Machine Learning Google Vertex-AI"
+  },
+  {
+    "id": 48,
+    "title": "PREDICTIVE ANALYTICS",
+    "category": "AI",
+    "description": "Function: Health outcome and risk prediction Use Case: Risk scoring, early intervention Standards: FHIR RiskAssessment Supports preventive care strategies"
+  },
+  {
+    "id": 49,
+    "title": "IMAGE RECOGNITION",
+    "category": "AI",
+    "description": "Description: This service can interpret and analyze visual data and derive meaningful information from digital images or videos. Some typical real-world applications in healthcare include Medical Image Analysis, Surgical Guidance, Disease Detection, Automated Cell Counting and Patient Monitoring. It can also be used process manually created or scanned documents and transform them into processable entities. Example: Amazon Rekognition, Google Vision AI, Azure AI Vision . Open Source: OpenCV ( https://opencv.org/ )"
+  },
+  {
+    "id": 50,
+    "title": "CHATBOT",
+    "category": "AI",
+    "description": "Description: A component to enable smoother interaction with providers and patients (they can write a few words or just talk instead of learn/ use complicated UI schemes). A chatbot can answer questions, schedule appointments, monitor health, and even offer mental health support. If the user delegate a more complex task to a chatbot, it is 'an agent'. And we can also delegate tasks to an agent, without the chatbot. What was first, the chatbot or the agent? Chatbots and agents need : NLP, Generative AI, context and some way to interact with the underlying systems, and with other agents. We will see this in the next few slides"
+  },
+  {
+    "id": 51,
+    "title": "GENERATIVE AI",
+    "category": "AI",
+    "description": "Description: This service can create text, images, or videos based on its training on large datasets of information (LLM or large language models). Remember that there are two parts to this: the model (open source or proprietary), and the platform where the model is running (cloud or in-house, both are expensive for different reasons). RAG (Retrieval-Augmented Generation): Usually, LLMs need to be supplemented with more specific information to provide context to the model and avoid 'hallucinations'. Some applications: patient summaries from different documents or one encounter (&quot;ambient&quot; = NLP+ GenAI), personalized recommendations or pamphlets for medications, chatbot responses, synthetic data for system or data exchange testing, etc. Examples (Usually platforms support more than one model): OpenAI GPT, Google's Vertext AI, Anthropic Claude, Amazon Bedrock Open Source: Llama3, Mistral, DeepSeek"
+  },
+  {
+    "id": 52,
+    "title": "A2A SERVICE",
+    "category": "AI",
+    "description": "Description: Enable standard communication and collaboration between agents. Allows agents to discover each other's capabilities, negotiate interaction modes (text, FHIR, etc) and secure interactions. This protocol was created by Google. Applications: adaptive scheduling, predictive resource management, intelligent triage."
+  },
+  {
+    "id": 53,
+    "title": "MCP SERVER",
+    "category": "AI",
+    "description": "Description: A service to provide just-in-time context  to an AI chatbot, agent or any GenAI client. This new option emerged in November 2024. It uses a standard called MCP – Model Context Protocol (created by Anthropic) It is called &quot;The USB-C cable of AI applications.&quot; Based on complementing the original model by calling a service in a standardized way that will provide the required information AT THE MOMENT. In the laboratory, this could be, for example: The last five blood glucose values, and the glycosylated hemoglobin for the last six months (from laboratory systems or EHRs). The current clinical guidelines for the treatment of diabetes (from the hospital management system).The medications the patient is taking (from the EHR)."
+  },
+  {
+    "id": 54,
+    "title": "EMAIL NOTIFICATION",
+    "category": "NOTIFICATION",
+    "description": "Description: This service will send the alert or notification via email. Some of the problems  to solve: Which email address to use for the sender and receiver (multi tenancy or hidden multitenancy) Volume (emails/hour) blocking the sender How to record consent People answering to the notification How to handle monitoring, errors and resending How to make sure of the clinician or patient receiving the notification How to handle privacy and confidentiality regulation or restrictions"
+  },
+  {
+    "id": 55,
+    "title": "SMS NOTIFICATION",
+    "category": "NOTIFICATION",
+    "description": "Description: This service will send the alert or notification via email. Some of the problems  to solve: Which email address to use for the sender and receiver (multi tenancy or hidden multitenancy) Volume (emails/hour) blocking the sender How to record consent People answering to the notification How to handle monitoring, errors and resending How to make sure of the clinician or patient receiving the notification How to handle privacy and confidentiality regulation or restrictions"
+  },
+  {
+    "id": 56,
+    "title": "WHATSAPP INTEGRATION",
+    "category": "NOTIFICATION",
+    "description": "Function: WhatsApp messaging for healthcare Use Case: Patient engagement, care follow-up Standards: WhatsApp Business API Popular globally (34% market share)"
+  },
+  {
+    "id": 57,
+    "title": "EHR PUSH NOTIFICATIONS",
+    "category": "NOTIFICATION",
+    "description": "Description: This component will just send the alert or notification directly to the EHR or patient portal. This kind of solutions has a main advantage: the security/encryption/privacy issues are already solved by the EHR or portal. The only problems are: we need another notification for the clinician or patient actually enter the EHR or portal! Additional burden for the clinician, nurse or patient. Something else to pay attention to."
+  },
+  {
+    "id": 58,
+    "title": "REGULATIONS",
+    "category": "PRECONDITION",
+    "description": "Function: Regulatory compliance framework Use Case: GDPR, HIPAA, local data protection laws Required before any data exchange"
+  },
+  {
+    "id": 59,
+    "title": "LAWS",
+    "category": "PRECONDITION",
+    "description": "Function: Legal framework for health information Use Case: Patient rights legislation, privacy laws Legal basis for interoperability"
+  },
+  {
+    "id": 60,
+    "title": "ORGANIZATIONAL AGREEMENTS",
+    "category": "PRECONDITION",
+    "description": "Function: Inter-organizational data exchange contracts Use Case: Data sharing agreements, MOUs Establishes trust and responsibilities"
+  },
+  {
+    "id": 61,
+    "title": "MEDICATION CONCEPTS",
+    "category": "CONCEPTS",
+    "description": "Function: Standardized medication terminology Use Case: RxNorm, ATC, drug interaction codes Critical for prescribing safety"
+  },
+  {
+    "id": 62,
+    "title": "IMMUNIZATION CONCEPTS",
+    "category": "CONCEPTS",
+    "description": "Function: Vaccine and immunization terminology Use Case: CVX, MVX, vaccination schedules Essential for public health programs"
+  },
+  {
+    "id": 63,
+    "title": "VITAL SIGNS CONCEPTS",
+    "category": "CONCEPTS",
+    "description": "Function: Standardized vital sign measurements Use Case: LOINC codes, standard units Foundation for patient monitoring"
+  },
+  {
+    "id": 64,
+    "title": "SERVICE CONCEPTS",
+    "category": "CONCEPTS",
+    "description": "Description: A clinical decision support (CDS) uses the context and patient clinical information to provide guidelines around next steps for patient care. The CDS Hooks Standard allow CDS to work through a standard API (now 2.0) It defines how to describe, register, discover, secure, invoke and get the results for each service. Uses FHIR Resources to represent clinical information and cards to represent the output of the service"
+  },
+  {
+    "id": 65,
+    "title": "DIAGNOSTIC SERVICE CONCEPTS",
+    "category": "CONCEPTS",
+    "description": "Function: Diagnostic procedure terminology Use Case: LOINC, DICOM, diagnostic codes Enables diagnostic result integration"
+  },
+  {
+    "id": 66,
+    "title": "DIAGNOSTIC RESULT CONCEPTS",
+    "category": "CONCEPTS",
+    "description": "Function: Lab and imaging result terminology Use Case: LOINC, SNOMED CT, reference ranges Critical for clinical decision-making"
+  },
+  {
+    "id": 67,
+    "title": "OBSERVATION CONCEPTS",
+    "category": "CONCEPTS",
+    "description": "Function: Clinical observation terminology Use Case: LOINC, assessment scales, questionnaires Captures subjective and objective findings"
+  },
+  {
+    "id": 68,
+    "title": "CONDITION CONCEPTS",
+    "category": "CONCEPTS",
+    "description": "Function: Disease and condition classification Use Case: ICD-10, SNOMED CT, condition codes Foundation for diagnosis and epidemiology"
+  },
+  {
+    "id": 69,
+    "title": "ALLERGY CONCEPTS",
+    "category": "CONCEPTS",
+    "description": "Function: Allergy and adverse reaction terminology Use Case: UNII, severity scales, reaction types Critical for patient safety"
+  },
+  {
+    "id": 70,
+    "title": "PATIENT IDENTIFICATION",
+    "category": "IDENTIFICATION",
+    "description": "Description: Also called MPI (Master Patient Index). It can be a centralized and/or federated database within a healthcare organization (region, country) that maintains unique identifiers and demographic information for all patients, linking their records across different systems and facilities. Single source of truth for patient identification Ensures unique patient identification, prevents duplicate records Key to interoperability and care continuity Example Open-Source Offerings: FHIR HAPI (MDM option) – See https://hapifhir.io/hapi-fhir/docs/server_jpa_mdm/mdm.html"
+  },
+  {
+    "id": 71,
+    "title": "ORGANIZATION IDENTIFICATION",
+    "category": "IDENTIFICATION",
+    "description": "Function: Healthcare organization identification Use Case: Provider IDs, network codes Enables multi-organizational exchange"
+  },
+  {
+    "id": 72,
+    "title": "LOCATION IDENTIFICATION",
+    "category": "IDENTIFICATION",
+    "description": "Function: Healthcare facility identification Use Case: Room codes, department IDs Important for resource management"
+  },
+  {
+    "id": 73,
+    "title": "DEVICE IDENTIFICATION",
+    "category": "IDENTIFICATION",
+    "description": "Description: A database with unique identification and attributes for all devices used in an organization: imaging devices, laboratory analyzers, ICU monitors (pocd), implantable devices (phd), wearables provided to patients (phd)\t(etc.) Example: US Core Implantable Device"
+  },
+  {
+    "id": 74,
+    "title": "PRACTITIONER IDENTIFICATION",
+    "category": "IDENTIFICATION",
+    "description": "Function: Healthcare provider identification Use Case: License numbers, certification codes Foundation for clinical accountability"
+  }
+]
