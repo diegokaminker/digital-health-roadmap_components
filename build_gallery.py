@@ -109,7 +109,7 @@ def main():
     <nav class="categories" id="categories"></nav>
     <main class="gallery" id="gallery"></main>
   </div>
-  <footer class="footer">© HL7 International, 2025–2026 — Created by Diego Kaminker — HL7 International DCSIO</footer>
+  <footer class="footer">© HL7 International, 2025–2026 — Created by Diego Kaminker — HL7 International DCSIO — <a href="mailto:diego@hl7.org" style="color:var(--accent);text-decoration:none">Feedback to diego@hl7.org</a></footer>
   <div class="modal-overlay" id="modal">
     <div class="modal">
       <button type="button" class="modal-nav prev" id="prev" aria-label="Previous">‹</button>
